@@ -1,0 +1,12 @@
+project:
+  type: website
+  output-dir: docs
+
+website:
+  title: "Power Shift"
+
+format:
+  html:
+    toc: true
+    theme: cosmo
+    code-fold: true

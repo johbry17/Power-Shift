@@ -207,6 +207,11 @@ cython_debug/
 # .vscode/
 # Temporary file for partial code execution
 tempCodeRunnerFile.py
+tmp*
+
+# Project data artifacts
+data/raw/*
+!data/raw/.gitkeep
 
 # Ruff stuff:
 .ruff_cache/
@@ -221,3 +226,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+/.quarto/
+**/*.quarto_ipynb

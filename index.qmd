@@ -1,0 +1,130 @@
+---
+title: "Power Shift"
+subtitle: "The Geography of South Africa's Energy Transition"
+format: html
+execute:
+  echo: false
+---
+
+```{python}
+#| warning: false
+import pandas as pd
+import matplotlib.pyplot as plt
+from pathlib import Path
+
+base = Path.cwd()
+if not (base / "data").exists():
+    base = base.parent
+
+processed = base / "data" / "processed"
+figures = base / "outputs" / "figures"
+maps = base / "outputs" / "maps"
+
+generation = pd.read_csv(processed / "generation_long.csv")
+capacity = pd.read_csv(processed / "capacity_timeseries.csv")
+renewable = pd.read_csv(processed / "renewable_projects_clean.csv")
+coal_plants = pd.read_csv(processed / "coal_plants_clean.csv")
+coal_employment = pd.read_csv(processed / "coal_workforce_by_province.csv")
+```
+
+South Africa's power system remains coal-heavy, but the geography of new energy investment is shifting. This project asks:
+
+**How is South Africa's electricity mix changing, where is renewable energy development occurring, and how does that geography intersect with the country's coal-dependent economy?**
+
+## The changing energy mix
+
+```{python}
+mix = generation[generation["source"].isin(["Coal", "Renewables"])].copy()
+pivot = mix.pivot(index="year", columns="source", values="generation_twh")
+
+fig, ax = plt.subplots(figsize=(10, 5))
+pivot.plot(ax=ax, linewidth=2.5)
+ax.set_title("Electricity generation in South Africa: coal vs renewables")
+ax.set_xlabel("Year")
+ax.set_ylabel("Generation (TWh)")
+ax.grid(alpha=0.25)
+plt.tight_layout()
+plt.show()
+```
+
+Coal generation still dominates, but renewable generation rises over the period.
+
+```{python}
+cap_pivot = capacity.pivot(index="year", columns="technology", values="installed_capacity_mw")
+fig, ax = plt.subplots(figsize=(10, 5))
+for col in ["Coal", "Solar", "Wind"]:
+    if col in cap_pivot.columns:
+        ax.plot(cap_pivot.index, cap_pivot[col], linewidth=2.5, label=col)
+ax.set_title("Estimated installed capacity trajectory by technology")
+ax.set_xlabel("Year")
+ax.set_ylabel("Installed capacity (MW)")
+ax.grid(alpha=0.25)
+ax.legend()
+plt.tight_layout()
+plt.show()
+```
+
+Generation (TWh) and installed capacity (MW) are distinct metrics and interpreted separately.
+
+## The geography of power
+
+```{python}
+ren_ops = renewable[renewable["status_group"] == "Operational"]
+ren_by_prov = ren_ops.groupby("province_joined", dropna=False)["capacity_mw"].sum().sort_values(ascending=False).head(9)
+
+fig, ax = plt.subplots(figsize=(10, 5))
+ren_by_prov.plot(kind="bar", ax=ax)
+ax.set_title("Operational renewable capacity by province")
+ax.set_xlabel("Province")
+ax.set_ylabel("Capacity (MW)")
+plt.xticks(rotation=45, ha="right")
+plt.tight_layout()
+plt.show()
+```
+
+```{python}
+coal_by_status = coal_plants.groupby("status_clean")["capacity_mw"].sum().sort_values(ascending=False).head(8)
+fig, ax = plt.subplots(figsize=(9, 4.5))
+coal_by_status.plot(kind="bar", ax=ax, color="#4E4E4E")
+ax.set_title("Coal plant capacity by status category")
+ax.set_xlabel("Status")
+ax.set_ylabel("Capacity (MW)")
+plt.xticks(rotation=45, ha="right")
+plt.tight_layout()
+plt.show()
+```
+
+## The employment divide
+
+```{python}
+emp = coal_employment.sort_values("workforce_size", ascending=False)
+fig, ax = plt.subplots(figsize=(9, 4.5))
+ax.bar(emp["province_joined"], emp["workforce_size"], color="#8B0000")
+ax.set_title("Coal-mine workforce estimates by province")
+ax.set_xlabel("Province")
+ax.set_ylabel("Estimated workforce (non-closed mines)")
+plt.xticks(rotation=45, ha="right")
+plt.tight_layout()
+plt.show()
+```
+
+Coal workforce estimates are highly concentrated in a small set of provinces, particularly Mpumalanga, underlining potential regional transition pressures.
+
+## Spatial map
+
+An interactive map combining provincial boundaries, coal plants, renewable projects, and coal mines is available here:
+
+- [Interactive energy transition map](outputs/maps/power_shift_geography_map.html)
+- [Interactive energy transition map](power_shift_geography_map.html)
+
+## Sources and limitations
+
+- Electricity generation series: Our World in Data energy dataset (South Africa).
+- Renewable, coal plant, and coal mine project-level records: Global Energy Monitor tracker datasets.
+- Provincial boundaries: GeoBoundaries ADM1.
+- Additional official pages reviewed for scope and context: CSIR, Stats SA, IPP Office, DEE.
+
+Limitations:
+- Official South African project-level REIPPP datasets were not available as a clean machine-readable pull in this pass.
+- Coal employment is represented via mine-level workforce estimates where reported.
+- This is exploratory and descriptive; it does not estimate causal impacts or future job displacement.

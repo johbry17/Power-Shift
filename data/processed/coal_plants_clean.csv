@@ -1,0 +1,45 @@
+gem_location_id,plant_name,status_clean,province_reported,latitude,longitude,capacity_mw,start_year,retired_year,province,province_joined
+L100000103422,Elitheni power station,cancelled,Eastern Cape,-31.466,27.333,300.0,,,Eastern Cape,Eastern Cape
+L100000103423,Lethabo power station,operating,Free State,-26.742032,27.976892,3708.0,1985.0,,Free State,Free State
+L100000103424,Boikarabelo power station (CESC),cancelled,Gauteng,-26.0,27.545833,1320.0,,,Gauteng,Gauteng
+L100000103425,Kelvin power station,operating,Gauteng,-26.115776,28.194019,420.0,1962.0,,Gauteng,Gauteng
+L100000103425,Kelvin power station,retired,Gauteng,-26.115776,28.194019,180.0,1957.0,2022.0,Gauteng,Gauteng
+L100000103426,Rooiwal power station,mothballed,Gauteng,-25.55501,28.237573,300.0,1962.0,,Gauteng,Gauteng
+L100000103427,Colenso power station,cancelled,KwaZulu-Natal,-28.730833,29.826667,1050.0,,,KwaZulu-Natal,KwaZulu-Natal
+L100000103428,Richards Bay Mill power station,operating,KwaZulu-Natal,-28.76208,31.99352,72.3,1984.0,,KwaZulu-Natal,KwaZulu-Natal
+L100000103429,Richards Bay Umbani power station,cancelled,KwaZulu-Natal,-28.8,32.1,270.0,,,,KwaZulu-Natal
+L100000103430,Boikarabelo power station (Resgen),cancelled,Limpopo,-23.629649,27.112672,600.0,,,Limpopo,Limpopo
+L100000103431,Matimba power station,operating,Limpopo,-23.668833,27.610838,3990.0,1987.0,,Limpopo,Limpopo
+L100000103432,Medupi power station,operating,Limpopo,-23.704973,27.563839,4768.799999999999,2015.0,,Limpopo,Limpopo
+L100000103433,Medupi West power station,cancelled,Limpopo,-24.0,29.0,4800.0,,,Limpopo,Limpopo
+L100000103434,Namane power station,cancelled,Limpopo,-23.666667,27.516667,660.0,,,Limpopo,Limpopo
+L100000103435,Thabametsi power station,cancelled,Limpopo,-23.671667,27.528889,630.0,,,Limpopo,Limpopo
+L100000103436,Vedanta power station,cancelled,Limpopo,-23.533989,27.236481,600.0,,,Limpopo,Limpopo
+L100000103437,Waterberg Coal power station,cancelled,Limpopo,-23.666667,27.516667,600.0,,,Limpopo,Limpopo
+L100000103438,Arnot power station,operating,Mpumalanga,-25.943807,29.79204,2352.0,1971.0,,Mpumalanga,Mpumalanga
+L100000103439,Camden power station,operating,Mpumalanga,-26.621477,30.090074,1600.0,1967.0,,Mpumalanga,Mpumalanga
+L100000103440,Duvha power station,mothballed,Mpumalanga,-25.961261,29.339713,600.0,1981.0,,Mpumalanga,Mpumalanga
+L100000103440,Duvha power station,operating,Mpumalanga,-25.961261,29.339713,3000.0,1980.0,,Mpumalanga,Mpumalanga
+L100000103441,Grootvlei power station,mothballed,Mpumalanga,-26.768494,28.497758,590.0,1969.0,,Mpumalanga,Mpumalanga
+L100000103441,Grootvlei power station,operating,Mpumalanga,-26.768494,28.497758,600.0,1969.0,,Mpumalanga,Mpumalanga
+L100000103442,Hendrina power station,mothballed,Mpumalanga,-26.032044,29.601613,800.0,1970.0,,Mpumalanga,Mpumalanga
+L100000103442,Hendrina power station,operating,Mpumalanga,-26.032044,29.601613,1200.0,1970.0,,Mpumalanga,Mpumalanga
+L100000103443,Kendal power station,operating,Mpumalanga,-26.090285,28.968796,4116.0,1988.0,,Mpumalanga,Mpumalanga
+L100000103444,Khanyisa power station,cancelled,Mpumalanga,-26.76955,29.200974,150.0,,,Mpumalanga,Mpumalanga
+L100000103444,Khanyisa power station,cancelled,Mpumalanga,-25.876579,29.200974,450.0,,,Mpumalanga,Mpumalanga
+L100000103445,KiPower power station,cancelled,Mpumalanga,-26.14658,28.680861,600.0,,,Mpumalanga,Mpumalanga
+L100000103446,Komati power station,retired,Mpumalanga,-26.09078,29.47446,1000.0,1961.0,2022.0,Mpumalanga,Mpumalanga
+L100000103447,Kriel power station,operating,Mpumalanga,-26.253937,29.178465,3000.0,1976.0,,Mpumalanga,Mpumalanga
+L100000103448,Kusile power station,operating,Mpumalanga,-25.92007,28.924942,4800.0,2018.0,,Mpumalanga,Mpumalanga
+L100000103449,Majuba power station,operating,Mpumalanga,-27.10061,29.770963,4143.0,1996.0,,Mpumalanga,Mpumalanga
+L100000103450,Matla power station,operating,Mpumalanga,-26.281332,29.141506,3600.0,1979.0,,Mpumalanga,Mpumalanga
+L100000103451,Transalloy power station,permitted,Mpumalanga,-25.893498,29.11756,135.0,,,Mpumalanga,Mpumalanga
+L100000103452,Tutuka power station,operating,Mpumalanga,-26.777156,29.352376,3654.0,1985.0,,Mpumalanga,Mpumalanga
+L100000103453,Umbani power station,cancelled,Mpumalanga,-26.255,29.263,600.0,,,Mpumalanga,Mpumalanga
+L100000103454,Coal-3 power station,cancelled,Limpopo,-24.075,28.141667,1500.0,,,Limpopo,Limpopo
+L100000103455,Sibanye Gold power station,cancelled,Limpopo,-23.666667,27.516667,200.0,,,Limpopo,Limpopo
+L100000103456,Unnamed South Africa coal projects,cancelled,Northern Cape,-29.02,24.42,1500.0,,,Northern Cape,Northern Cape
+L100000104372,Pretoria West power station,mothballed,Gauteng,-25.75839,28.14667,180.0,1952.0,,Gauteng,Gauteng
+L100000104479,Musina-Makhado power station,permitted,Limpopo,-24.075,28.141667,1320.0,,,Limpopo,Limpopo
+L100000104479,Musina-Makhado power station,shelved,Limpopo,-24.075,28.141667,1980.0,,,Limpopo,Limpopo
+L100001000345,Lephalale Coal and Power Project,shelved,Limpopo,-23.536183,27.925154,600.0,,,Limpopo,Limpopo

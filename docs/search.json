@@ -1,0 +1,44 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Power Shift",
+    "section": "",
+    "text": "South Africa’s power system remains coal-heavy, but the geography of new energy investment is shifting. This project asks:\nHow is South Africa’s electricity mix changing, where is renewable energy development occurring, and how does that geography intersect with the country’s coal-dependent economy?"
+  },
+  {
+    "objectID": "index.html#the-changing-energy-mix",
+    "href": "index.html#the-changing-energy-mix",
+    "title": "Power Shift",
+    "section": "The changing energy mix",
+    "text": "The changing energy mix\n\n\n\n\n\n\n\n\n\nCoal generation still dominates, but renewable generation rises over the period.\n\n\n\n\n\n\n\n\n\nGeneration (TWh) and installed capacity (MW) are distinct metrics and interpreted separately."
+  },
+  {
+    "objectID": "index.html#the-geography-of-power",
+    "href": "index.html#the-geography-of-power",
+    "title": "Power Shift",
+    "section": "The geography of power",
+    "text": "The geography of power"
+  },
+  {
+    "objectID": "index.html#the-employment-divide",
+    "href": "index.html#the-employment-divide",
+    "title": "Power Shift",
+    "section": "The employment divide",
+    "text": "The employment divide\n\n\n\n\n\n\n\n\n\nCoal workforce estimates are highly concentrated in a small set of provinces, particularly Mpumalanga, underlining potential regional transition pressures."
+  },
+  {
+    "objectID": "index.html#spatial-map",
+    "href": "index.html#spatial-map",
+    "title": "Power Shift",
+    "section": "Spatial map",
+    "text": "Spatial map\nAn interactive map combining provincial boundaries, coal plants, renewable projects, and coal mines is available here:\n\nInteractive energy transition map\nInteractive energy transition map"
+  },
+  {
+    "objectID": "index.html#sources-and-limitations",
+    "href": "index.html#sources-and-limitations",
+    "title": "Power Shift",
+    "section": "Sources and limitations",
+    "text": "Sources and limitations\n\nElectricity generation series: Our World in Data energy dataset (South Africa).\nRenewable, coal plant, and coal mine project-level records: Global Energy Monitor tracker datasets.\nProvincial boundaries: GeoBoundaries ADM1.\nAdditional official pages reviewed for scope and context: CSIR, Stats SA, IPP Office, DEE.\n\nLimitations: - Official South African project-level REIPPP datasets were not available as a clean machine-readable pull in this pass. - Coal employment is represented via mine-level workforce estimates where reported. - This is exploratory and descriptive; it does not estimate causal impacts or future job displacement."
+  }
+]
