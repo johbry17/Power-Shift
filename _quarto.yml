@@ -1,6 +1,10 @@
 project:
   type: website
   output-dir: docs
+  render: 
+    - reports/index.qmd
+  resources:
+    - reports/maps/power_shift_geography_map.html
 
 website:
   title: "Power Shift"

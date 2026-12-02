@@ -15,22 +15,22 @@ year,generation_twh,source
 2023,192.29,Coal
 2024,206.81,Coal
 2025,197.5,Coal
-2010,1.59,Renewables
-2011,3.53,Renewables
-2012,1.51,Renewables
-2013,1.67,Renewables
-2014,4.31,Renewables
-2015,6.52,Renewables
-2016,8.17,Renewables
-2017,12.13,Renewables
-2018,12.48,Renewables
-2019,13.2,Renewables
-2020,15.27,Renewables
-2021,18.92,Renewables
-2022,23.62,Renewables
-2023,28.88,Renewables
-2024,30.97,Renewables
-2025,33.1,Renewables
+2010,1.59,Aggregate renewables
+2011,3.53,Aggregate renewables
+2012,1.51,Aggregate renewables
+2013,1.67,Aggregate renewables
+2014,4.31,Aggregate renewables
+2015,6.52,Aggregate renewables
+2016,8.17,Aggregate renewables
+2017,12.13,Aggregate renewables
+2018,12.48,Aggregate renewables
+2019,13.2,Aggregate renewables
+2020,15.27,Aggregate renewables
+2021,18.92,Aggregate renewables
+2022,23.62,Aggregate renewables
+2023,28.88,Aggregate renewables
+2024,30.97,Aggregate renewables
+2025,33.1,Aggregate renewables
 2010,0.02,Solar
 2011,0.02,Solar
 2012,0.03,Solar

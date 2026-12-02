@@ -18,13 +18,13 @@ if not (base / "data").exists():
 
 processed = base / "data" / "processed"
 figures = base / "outputs" / "figures"
-maps = base / "outputs" / "maps"
 
 generation = pd.read_csv(processed / "generation_long.csv")
 capacity = pd.read_csv(processed / "capacity_timeseries.csv")
 renewable = pd.read_csv(processed / "renewable_projects_clean.csv")
 coal_plants = pd.read_csv(processed / "coal_plants_clean.csv")
 coal_employment = pd.read_csv(processed / "coal_workforce_by_province.csv")
+coal_coverage = pd.read_csv(processed / "coal_mines_workforce_coverage.csv").iloc[0]
 ```
 
 South Africa's power system remains coal-heavy, but the geography of new energy investment is shifting. This project asks:
@@ -34,7 +34,7 @@ South Africa's power system remains coal-heavy, but the geography of new energy 
 ## The changing energy mix
 
 ```{python}
-mix = generation[generation["source"].isin(["Coal", "Renewables"])].copy()
+mix = generation[generation["source"].isin(["Coal", "Aggregate renewables"])].copy()
 pivot = mix.pivot(index="year", columns="source", values="generation_twh")
 
 fig, ax = plt.subplots(figsize=(10, 5))
@@ -43,11 +43,12 @@ ax.set_title("Electricity generation in South Africa: coal vs renewables")
 ax.set_xlabel("Year")
 ax.set_ylabel("Generation (TWh)")
 ax.grid(alpha=0.25)
+ax.text(0.99, 0.02, "Latest shown: 2025", transform=ax.transAxes, ha="right", va="bottom", fontsize=8)
 plt.tight_layout()
 plt.show()
 ```
 
-Coal generation still dominates, but renewable generation rises over the period.
+Coal generation remains dominant, while aggregate renewables rise over the period. The aggregate renewables category is not added to the solar, wind, hydro, or other constituent series. These trends describe system changes and do not establish direct coal-to-renewable substitution.
 
 ```{python}
 cap_pivot = capacity.pivot(index="year", columns="technology", values="installed_capacity_mw")
@@ -60,11 +61,12 @@ ax.set_xlabel("Year")
 ax.set_ylabel("Installed capacity (MW)")
 ax.grid(alpha=0.25)
 ax.legend()
+ax.text(0.99, 0.02, "Historical series ends in 2025; 2026 is excluded", transform=ax.transAxes, ha="right", va="bottom", fontsize=8)
 plt.tight_layout()
 plt.show()
 ```
 
-Generation (TWh) and installed capacity (MW) are distinct metrics and interpreted separately.
+Generation (TWh) and installed capacity (MW) are distinct metrics and interpreted separately. Historical capacity is calculated from original coal units and renewable project phases after applying status and date rules.
 
 ## The geography of power
 
@@ -100,22 +102,43 @@ plt.show()
 emp = coal_employment.sort_values("workforce_size", ascending=False)
 fig, ax = plt.subplots(figsize=(9, 4.5))
 ax.bar(emp["province_joined"], emp["workforce_size"], color="#8B0000")
-ax.set_title("Coal-mine workforce estimates by province")
+ax.set_title("Reported mine-level coal workforce estimates by province")
 ax.set_xlabel("Province")
-ax.set_ylabel("Estimated workforce (non-closed mines)")
+ax.set_ylabel("Reported workforce (non-closed mines)")
 plt.xticks(rotation=45, ha="right")
+ax.text(
+    0.99, 0.98,
+    f"Coverage: {coal_coverage['mines_with_reported_workforce']:.0f}/{coal_coverage['total_mines']:.0f} mines "
+    f"({coal_coverage['coverage_pct']:.1f}%); {coal_coverage['reported_workforce_total']:,.0f} reported workers",
+    transform=ax.transAxes, ha="right", va="top", fontsize=8,
+)
 plt.tight_layout()
 plt.show()
 ```
 
-Coal workforce estimates are highly concentrated in a small set of provinces, particularly Mpumalanga, underlining potential regional transition pressures.
+These are reported mine-level workforce estimates, not an official total of provincial coal employment. Missing mine observations are excluded from provincial shares. The reported concentration in Mpumalanga and neighboring provinces describes coverage of the available mine-level records only.
 
 ## Spatial map
 
-An interactive map combining provincial boundaries, coal plants, renewable projects, and coal mines is available here:
+<!-- An interactive map combining provincial boundaries, coal plants, renewable projects, and coal mines is available here: -->
 
-- [Interactive energy transition map](outputs/maps/power_shift_geography_map.html)
-- [Interactive energy transition map](power_shift_geography_map.html)
+<!-- - [Interactive energy transition map](power_shift_geography_map.html) -->
+
+South Africa's energy transition isn't happening on a blank map.
+New renewable projects are being built across a landscape already
+shaped by coal-fired power stations, mines, and the communities
+that depend on them.
+
+Explore the infrastructure below. Select individual projects
+and facilities to see their characteristics.
+
+<iframe
+  src="./maps/power_shift_geography_map.html"
+  width="100%"
+  height="750"
+  frameborder="0"
+  title="Interactive map of South Africa's energy infrastructure">
+</iframe>
 
 ## Sources and limitations
 
@@ -126,5 +149,6 @@ An interactive map combining provincial boundaries, coal plants, renewable proje
 
 Limitations:
 - Official South African project-level REIPPP datasets were not available as a clean machine-readable pull in this pass.
-- Coal employment is represented via mine-level workforce estimates where reported.
+- Coal employment is represented only via reported mine-level workforce estimates; provincial shares use reported values and exclude missing observations.
+- GEM tracker data is licensed under Creative Commons Attribution 4.0 International.
 - This is exploratory and descriptive; it does not estimate causal impacts or future job displacement.

@@ -15,7 +15,8 @@ It focuses on three dimensions:
 ## Principal findings
 - Coal still dominates electricity generation, but renewable generation has expanded since the 2010s.
 - Utility-scale renewable projects are concentrated in provinces such as Northern Cape, Eastern Cape, and Western Cape.
-- Coal power plants and coal-mine workforce are concentrated in Mpumalanga and nearby inland provinces, indicating a spatial mismatch between legacy coal dependence and much of new renewable build-out.
+- Reported coal-mine workforce estimates are concentrated in Mpumalanga and nearby provinces, but the data cover only a subset of mines.
+- Capacity estimates use original coal units and renewable project phases, not aggregated plant/project records.
 
 ## Technology stack
 - Python
@@ -54,11 +55,16 @@ power-shift-south-africa/
 - GeoBoundaries ADM1 for South African provinces: https://www.geoboundaries.org/
 - CSIR Eskom Power Stations ArcGIS layer: https://pta-gis-2-web1.csir.co.za/server2/rest/services/Hosted/Eskom_Power_Stations/FeatureServer/0
 - DPME Energy ArcGIS service (reference): https://dpmegis.dpme.gov.za/arcgis/rest/services/Energy/MapServer/layers
+- GEM data: Creative Commons Attribution 4.0 International. Source-specific release pages and filenames are recorded in `data/processed/source_catalog.csv`.
 
 ## Limitations
 - Official South African project-level REIPPP datasets were not available as straightforward machine-readable downloads in this implementation pass.
-- Coal employment is represented using mine-level workforce estimates (where available) from GEM coal mine records, not official payroll microdata.
+- Coal employment is represented using reported mine-level workforce estimates from GEM coal mine records, not official payroll microdata or a complete provincial employment count.
+- Coal-mine workforce coverage is quantified in `data/processed/coal_mines_workforce_coverage.csv`.
 - Generation and installed capacity are separate measures and should not be interpreted as equivalent.
+- Historical capacity ends in 2025; 2026 is not treated as a complete observation.
+- Missing commissioning, retirement, or workforce dates are documented in the pipeline; cancelled, announced, construction, shelved, permitted, and ambiguous coal statuses are excluded from historical operating capacity.
+- Generation trends describe observed changes, not direct coal-to-renewable substitution.
 - This project does not model future employment displacement or causality.
 
 ## Reproducibility
