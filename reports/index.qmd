@@ -43,7 +43,7 @@ South Africa's power system was built on coal. It still runs on coal. But the co
 ![Coal generation is declining; renewables are rising](../outputs/figures/01_generation_coal_vs_renewables_dark.png){fig-alt="Line chart showing coal generation declining from about 229 TWh to 197 TWh between 2016 and 2025, while aggregate renewables rise from 8 to 33 TWh over the same period."}
 :::
 
-Coal generation peaked around 232 TWh in the late 2010s and fell to roughly 197 TWh by 2025. Aggregate renewable generation — solar, wind, and hydro combined — rose from 8 TWh in 2016 to 33 TWh in 2025. The gap between them has narrowed, but coal remains the dominant source by a significant margin.
+Coal generation peaked around 244 TWh in 2011 and fell to roughly 197 TWh by 2025. Aggregate renewable generation — solar, wind, and hydro combined — rose from 8 TWh in 2016 to 33 TWh in 2025. The gap between them has narrowed, but coal remains the dominant source by a significant margin.
 
 These are generation trends, not substitution claims. South Africa's electricity crisis and load-shedding, now in relative abeyance, compressed coal output at times when fuel and maintenance constraints limited dispatch. The decline in coal generation reflects both structural transition and operational stress.
 
