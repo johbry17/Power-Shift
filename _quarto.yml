@@ -5,12 +5,36 @@ project:
     - reports/index.qmd
   resources:
     - reports/maps/power_shift_geography_map.html
+    - reports/scripts/site.js
 
 website:
   title: "Power Shift"
+  # description: ""
+  # site-url: "https://johbry17.github.io/PROJECT_NAME/"
+  # favicon: reports/images/favicon.ico
+  # open-graph: true
+  # twitter-card: true
+  back-to-top-navigation: true
+  page-footer:
+    # left: "Data sources: "
+    center: "© <span id='copyright-year'>2026</span> Bryan C. Johns"
+    right:
+      - text: Portfolio
+        href: https://informedwanderer.com
+      - text: LinkedIn
+        href: https://www.linkedin.com/in/b-johns/
+      - text: GitHub
+        href: https://github.com/johbry17
 
 format:
   html:
     toc: true
-    theme: cosmo
+    theme:
+      light: cosmo
+      dark: darkly
+    respect-user-color-scheme: true
     code-fold: true
+    smooth-scroll: true
+    include-after-body: # site.js for copyright year & back-to-top smooth scroll
+      - text: |
+          <script src="scripts/site.js"></script>
