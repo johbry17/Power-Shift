@@ -1,0 +1,10 @@
+province,coal_operating_mw,solar_operational_mw,wind_operational_mw,coal_workforce_reported,mines_with_workforce_reported,workforce_share_pct,total_mines_in_province,mines_with_workforce,total_renewable_mw
+Eastern Cape,0.0,90.9,1524.0,0.0,0.0,0.0,0.0,0.0,1614.9
+Free State,3708.0,782.7,34.0,1684.0,2.0,3.1,3.0,2.0,816.7
+Gauteng,420.0,171.9,0.0,1779.0,4.0,3.2,6.0,4.0,171.9
+KwaZulu-Natal,72.3,11.5,0.0,2269.0,8.0,4.1,14.0,8.0,11.5
+Limpopo,8758.8,212.6,0.0,4305.0,3.0,7.8,9.0,4.0,212.6
+Mpumalanga,32065.0,51.0,0.0,44894.0,71.0,81.7,108.0,71.0,51.0
+North West,0.0,582.5,0.0,0.0,0.0,0.0,0.0,0.0,582.5
+Northern Cape,0.0,3040.8,1849.0,0.0,0.0,0.0,0.0,0.0,4889.8
+Western Cape,0.0,440.0,856.0,0.0,0.0,0.0,0.0,0.0,1296.0

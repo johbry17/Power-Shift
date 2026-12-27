@@ -8,147 +8,179 @@ execute:
 
 ```{python}
 #| warning: false
-import pandas as pd
-import matplotlib.pyplot as plt
 from pathlib import Path
+import pandas as pd
 
 base = Path.cwd()
 if not (base / "data").exists():
     base = base.parent
 
 processed = base / "data" / "processed"
-figures = base / "outputs" / "figures"
+figures   = base / "outputs" / "figures"
 
-generation = pd.read_csv(processed / "generation_long.csv")
-capacity = pd.read_csv(processed / "capacity_timeseries.csv")
-renewable = pd.read_csv(processed / "renewable_projects_clean.csv")
-coal_plants = pd.read_csv(processed / "coal_plants_clean.csv")
-coal_employment = pd.read_csv(processed / "coal_workforce_by_province.csv")
+generation   = pd.read_csv(processed / "generation_long.csv")
+capacity     = pd.read_csv(processed / "capacity_timeseries.csv")
+prov_df      = pd.read_csv(processed / "provincial_analysis.csv")
 coal_coverage = pd.read_csv(processed / "coal_mines_workforce_coverage.csv").iloc[0]
 ```
 
-South Africa's power system remains coal-heavy, but the geography of new energy investment is shifting. This project asks:
+South Africa's electricity system is changing — but not uniformly across the country. Coal generation is declining, utility-scale solar and wind are rising, and yet the new energy economy is taking shape in provinces with no significant coal infrastructure, while the coal heartland builds almost nothing renewable.
 
-**How is South Africa's electricity mix changing, where is renewable energy development occurring, and how does that geography intersect with the country's coal-dependent economy?**
+This report examines three questions:
 
-## The changing energy mix
+- How is the national electricity mix shifting?
+- Where is renewable capacity being built?
+- How does that geography relate to South Africa's coal-dependent provinces?
+
+## The national electricity mix
+
+South Africa's power system was built on coal. It still runs on coal. But the composition is shifting.
+
+::: {.light-content}
+![Coal generation is declining; renewables are rising](../outputs/figures/01_generation_coal_vs_renewables_light.png){fig-alt="Line chart showing coal generation declining from about 229 TWh to 197 TWh between 2016 and 2025, while aggregate renewables rise from 8 to 33 TWh over the same period."}
+:::
+::: {.dark-content}
+![Coal generation is declining; renewables are rising](../outputs/figures/01_generation_coal_vs_renewables_dark.png){fig-alt="Line chart showing coal generation declining from about 229 TWh to 197 TWh between 2016 and 2025, while aggregate renewables rise from 8 to 33 TWh over the same period."}
+:::
+
+Coal generation peaked around 232 TWh in the late 2010s and fell to roughly 197 TWh by 2025. Aggregate renewable generation — solar, wind, and hydro combined — rose from 8 TWh in 2016 to 33 TWh in 2025. The gap between them has narrowed, but coal remains the dominant source by a significant margin.
+
+These are generation trends, not substitution claims. South Africa's electricity crisis and load-shedding, now in relative abeyance, compressed coal output at times when fuel and maintenance constraints limited dispatch. The decline in coal generation reflects both structural transition and operational stress.
+
+::: {.light-content}
+![Electricity generation by source, 2010–2025](../outputs/figures/02_generation_by_source_light.png){fig-alt="Stacked area chart showing South Africa's electricity generation by source from 2010 to 2025. Coal dominates; solar and wind grow visibly from the mid-2010s onward."}
+:::
+::: {.dark-content}
+![Electricity generation by source, 2010–2025](../outputs/figures/02_generation_by_source_dark.png){fig-alt="Stacked area chart showing South Africa's electricity generation by source from 2010 to 2025. Coal dominates; solar and wind grow visibly from the mid-2010s onward."}
+:::
+
+Solar and wind are now visible in the generation mix. Hydro and nuclear remain small and stable. The aggregate renewables category is excluded from this chart to avoid double-counting its constituent technologies.
+
+## Installed capacity: what's actually been built
+
+Generation data record what was produced. Capacity data record what was available to generate.
+
+::: {.light-content}
+![Estimated installed capacity by technology, 2010–2025](../outputs/figures/03_installed_capacity_light.png){fig-alt="Line chart showing estimated installed coal capacity rising slowly from 36,635 MW to 45,024 MW between 2010 and 2025, while solar grows from zero to 5,384 MW and wind from zero to 4,263 MW."}
+:::
+::: {.dark-content}
+![Estimated installed capacity by technology, 2010–2025](../outputs/figures/03_installed_capacity_dark.png){fig-alt="Line chart showing estimated installed coal capacity rising slowly from 36,635 MW to 45,024 MW between 2010 and 2025, while solar grows from zero to 5,384 MW and wind from zero to 4,263 MW."}
+:::
+
+Coal installed capacity has not fallen — it has grown, from roughly 36,600 MW in 2010 to 45,000 MW in 2025, as units at Medupi and Kusile came online. Meanwhile, solar capacity grew from zero to 5,384 MW and wind from zero to 4,263 MW by 2025. These are nameplate figures from unit-level GEM records, reconstructed year by year from commissioning and retirement dates.
+
+By 2025, South Africa had approximately 9,650 MW of operational solar and wind capacity — sizable, but still less than a quarter of its operating coal fleet. The transition is underway; it is not complete.
+
+## The geography of renewable energy
+
+Where is new generating capacity actually being built?
+
+::: {.light-content}
+![Renewable capacity by province: Northern Cape and Eastern Cape lead](../outputs/figures/04_renewables_by_province_light.png){fig-alt="Stacked bar chart showing operational renewable capacity by province. Northern Cape leads with about 4,890 MW combined solar and wind. Eastern Cape and Western Cape follow, primarily from wind."}
+:::
+::: {.dark-content}
+![Renewable capacity by province: Northern Cape and Eastern Cape lead](../outputs/figures/04_renewables_by_province_dark.png){fig-alt="Stacked bar chart showing operational renewable capacity by province. Northern Cape leads with about 4,890 MW combined solar and wind. Eastern Cape and Western Cape follow, primarily from wind."}
+:::
+
+The Northern Cape hosts more operational renewable capacity than any other province: 3,041 MW of solar and 1,849 MW of wind, totalling 4,890 MW. It is followed by the Eastern Cape (1,615 MW, almost entirely wind) and Western Cape (1,296 MW, mostly wind). North West has 583 MW of solar. Free State has 817 MW of solar and modest wind.
+
+These are the Cape and near-Cape provinces — geographically and economically distant from South Africa's coal regions.
+
+## Coal infrastructure and the workforce it sustains
+
+South Africa's coal economy has always been concentrated. It remains so.
+
+::: {.light-content}
+![Reported coal-mine workforce: Mpumalanga holds 82%](../outputs/figures/05_coal_workforce_by_province_light.png){fig-alt="Bar chart showing reported mine-level coal workforce by province. Mpumalanga bar dominates at 44,894 workers. Limpopo, KwaZulu-Natal, Gauteng, and Free State show smaller values."}
+:::
+::: {.dark-content}
+![Reported coal-mine workforce: Mpumalanga holds 82%](../outputs/figures/05_coal_workforce_by_province_dark.png){fig-alt="Bar chart showing reported mine-level coal workforce by province. Mpumalanga bar dominates at 44,894 workers. Limpopo, KwaZulu-Natal, Gauteng, and Free State show smaller values."}
+:::
 
 ```{python}
-mix = generation[generation["source"].isin(["Coal", "Aggregate renewables"])].copy()
-pivot = mix.pivot(index="year", columns="source", values="generation_twh")
-
-fig, ax = plt.subplots(figsize=(10, 5))
-pivot.plot(ax=ax, linewidth=2.5)
-ax.set_title("Electricity generation in South Africa: coal vs renewables")
-ax.set_xlabel("Year")
-ax.set_ylabel("Generation (TWh)")
-ax.grid(alpha=0.25)
-ax.text(0.99, 0.02, "Latest shown: 2025", transform=ax.transAxes, ha="right", va="bottom", fontsize=8)
-plt.tight_layout()
-plt.show()
+mpu = prov_df[prov_df['province'] == 'Mpumalanga'].iloc[0]
 ```
 
-Coal generation remains dominant, while aggregate renewables rise over the period. The aggregate renewables category is not added to the solar, wind, hydro, or other constituent series. These trends describe system changes and do not establish direct coal-to-renewable substitution.
+The GEM Coal Mine Tracker records workforce estimates for 89 of 140 non-closed South African mines, covering approximately 63.6% of the inventory. Of the `{python} f"{coal_coverage['reported_workforce_total']:,.0f}"` reported workers across those mines, `{python} f"{mpu['coal_workforce_reported']:,.0f}"` — `{python} f"{mpu['workforce_share_pct']:.0f}%"` — are in Mpumalanga. Limpopo accounts for another 7.8%.
+
+These are mine-level workforce estimates, not official provincial payroll data. The 51 mines without reported workforce values skew the coverage. But the concentration is so pronounced that it is unlikely to disappear with better data.
+
+The coal plants follow a similar pattern. Of South Africa's approximately 45,024 MW of operating coal capacity, Mpumalanga hosts 32,065 MW — 71% — spread across the great Highveld stations: Medupi, Kusile, Duvha, Matimba, Lethabo, and others. Limpopo holds a further 8,759 MW.
+
+## The provincial comparison
+
+The numbers above tell a story of parallel geographies. The provincial map shows it directly.
+
+::: {.light-content}
+![South Africa's energy geography: coal, renewables, and mine workforce by province](../outputs/figures/06_provincial_map_light.png){fig-alt="Four-panel choropleth map of South Africa showing provincial distributions of coal generating capacity, solar capacity, wind capacity, and reported coal mine workforce. Mpumalanga dominates in coal and workforce; Northern Cape and Eastern Cape lead in renewables."}
+:::
+::: {.dark-content}
+![South Africa's energy geography: coal, renewables, and mine workforce by province](../outputs/figures/06_provincial_map_dark.png){fig-alt="Four-panel choropleth map of South Africa showing provincial distributions of coal generating capacity, solar capacity, wind capacity, and reported coal mine workforce. Mpumalanga dominates in coal and workforce; Northern Cape and Eastern Cape lead in renewables."}
+:::
+
+The comparison reveals something the national aggregate figures obscure: **the renewable energy buildout and the coal economy occupy almost entirely different geographies.**
+
+::: {.light-content}
+![Coal dependence vs renewable capacity by province](../outputs/figures/07_provincial_scatterplot_light.png){fig-alt="Bubble scatter plot with coal generating capacity on the x-axis and total renewable capacity on the y-axis. Mpumalanga is in the extreme top-left with high coal, minimal renewables, and a large bubble. Northern Cape is bottom-right with no coal and the most renewables."}
+:::
+::: {.dark-content}
+![Coal dependence vs renewable capacity by province](../outputs/figures/07_provincial_scatterplot_dark.png){fig-alt="Bubble scatter plot with coal generating capacity on the x-axis and total renewable capacity on the y-axis. Mpumalanga is in the extreme top-left with high coal, minimal renewables, and a large bubble. Northern Cape is bottom-right with no coal and the most renewables."}
+:::
+
+The scatterplot captures the structure of the mismatch. Northern Cape has no operating coal capacity and 4,890 MW of renewables. Eastern Cape and Western Cape are similar. Mpumalanga sits alone at the opposite extreme: 32,065 MW of coal, 51 MW of solar, no operational wind, and by far the largest reported mine workforce.
+
+## Mpumalanga: the contrast in a single province
+
+::: {.light-content}
+![Mpumalanga: dominant in coal and workforce; minimal in renewables](../outputs/figures/08_mpumalanga_contrast_light.png){fig-alt="Grouped bar chart comparing Mpumalanga and all other provinces on four metrics: coal generating capacity, solar capacity, wind capacity, and reported mine workforce. Mpumalanga holds 71% of coal and 82% of workforce, but only 1% of solar and 0% of wind."}
+:::
+::: {.dark-content}
+![Mpumalanga: dominant in coal and workforce; minimal in renewables](../outputs/figures/08_mpumalanga_contrast_dark.png){fig-alt="Grouped bar chart comparing Mpumalanga and all other provinces on four metrics: coal generating capacity, solar capacity, wind capacity, and reported mine workforce. Mpumalanga holds 71% of coal and 82% of workforce, but only 1% of solar and 0% of wind."}
+:::
 
 ```{python}
-cap_pivot = capacity.pivot(index="year", columns="technology", values="installed_capacity_mw")
-fig, ax = plt.subplots(figsize=(10, 5))
-for col in ["Coal", "Solar", "Wind"]:
-    if col in cap_pivot.columns:
-        ax.plot(cap_pivot.index, cap_pivot[col], linewidth=2.5, label=col)
-ax.set_title("Estimated installed capacity trajectory by technology")
-ax.set_xlabel("Year")
-ax.set_ylabel("Installed capacity (MW)")
-ax.grid(alpha=0.25)
-ax.legend()
-ax.text(0.99, 0.02, "Historical series ends in 2025; 2026 is excluded", transform=ax.transAxes, ha="right", va="bottom", fontsize=8)
-plt.tight_layout()
-plt.show()
+solar_rest  = prov_df[prov_df['province'] != 'Mpumalanga']['solar_operational_mw'].sum()
+wind_rest   = prov_df[prov_df['province'] != 'Mpumalanga']['wind_operational_mw'].sum()
+mpu_solar_pct = mpu['solar_operational_mw'] / prov_df['solar_operational_mw'].sum() * 100
 ```
 
-Generation (TWh) and installed capacity (MW) are distinct metrics and interpreted separately. Historical capacity is calculated from original coal units and renewable project phases after applying status and date rules.
+Mpumalanga holds 71% of South Africa's operating coal generating capacity and an estimated 82% of reported mine-level coal employment. It has 51 MW of operational solar — roughly 1% of the national solar total — and no operational wind.
 
-## The geography of power
+The remaining `{python} f"{solar_rest:,.0f}"` MW of solar and `{python} f"{wind_rest:,.0f}"` MW of wind are distributed across the other eight provinces, overwhelmingly in the Cape and semi-arid interior.
 
-```{python}
-ren_ops = renewable[renewable["status_group"] == "Operational"]
-ren_by_prov = ren_ops.groupby("province_joined", dropna=False)["capacity_mw"].sum().sort_values(ascending=False).head(9)
+This is not an argument that renewable development is ignoring Mpumalanga — the siting of solar and wind is driven by resource availability, grid infrastructure, and project economics that have nothing to do with where coal mines happen to be. The Northern Cape and Eastern Cape are exceptional renewable resource regions. That coal mines are elsewhere is a geographical coincidence, not a policy failure.
 
-fig, ax = plt.subplots(figsize=(10, 5))
-ren_by_prov.plot(kind="bar", ax=ax)
-ax.set_title("Operational renewable capacity by province")
-ax.set_xlabel("Province")
-ax.set_ylabel("Capacity (MW)")
-plt.xticks(rotation=45, ha="right")
-plt.tight_layout()
-plt.show()
-```
+But it is a geographic fact with real implications. Mpumalanga's economic base — built over decades around coal extraction and generation — is structurally exposed to transition risk. The new electricity economy is being built somewhere else. The region's workforce cannot simply follow the jobs.
 
-```{python}
-coal_by_status = coal_plants.groupby("status_clean")["capacity_mw"].sum().sort_values(ascending=False).head(8)
-fig, ax = plt.subplots(figsize=(9, 4.5))
-coal_by_status.plot(kind="bar", ax=ax, color="#4E4E4E")
-ax.set_title("Coal plant capacity by status category")
-ax.set_xlabel("Status")
-ax.set_ylabel("Capacity (MW)")
-plt.xticks(rotation=45, ha="right")
-plt.tight_layout()
-plt.show()
-```
+## Infrastructure in detail
 
-## The employment divide
-
-```{python}
-emp = coal_employment.sort_values("workforce_size", ascending=False)
-fig, ax = plt.subplots(figsize=(9, 4.5))
-ax.bar(emp["province_joined"], emp["workforce_size"], color="#8B0000")
-ax.set_title("Reported mine-level coal workforce estimates by province")
-ax.set_xlabel("Province")
-ax.set_ylabel("Reported workforce (non-closed mines)")
-plt.xticks(rotation=45, ha="right")
-ax.text(
-    0.99, 0.98,
-    f"Coverage: {coal_coverage['mines_with_reported_workforce']:.0f}/{coal_coverage['total_mines']:.0f} mines "
-    f"({coal_coverage['coverage_pct']:.1f}%); {coal_coverage['reported_workforce_total']:,.0f} reported workers",
-    transform=ax.transAxes, ha="right", va="top", fontsize=8,
-)
-plt.tight_layout()
-plt.show()
-```
-
-These are reported mine-level workforce estimates, not an official total of provincial coal employment. Missing mine observations are excluded from provincial shares. The reported concentration in Mpumalanga and neighboring provinces describes coverage of the available mine-level records only.
-
-## Spatial map
-
-<!-- An interactive map combining provincial boundaries, coal plants, renewable projects, and coal mines is available here: -->
-
-<!-- - [Interactive energy transition map](power_shift_geography_map.html) -->
-
-South Africa's energy transition isn't happening on a blank map.
-New renewable projects are being built across a landscape already
-shaped by coal-fired power stations, mines, and the communities
-that depend on them.
-
-Explore the infrastructure below. Select individual projects
-and facilities to see their characteristics.
+South Africa's energy transition isn't happening on a blank map. New renewable projects are emerging across a landscape already shaped by coal-fired power stations, mines, and the communities that depend on them. Explore the interactive map below to examine individual facilities.
 
 <iframe
   src="./maps/power_shift_geography_map.html"
   width="100%"
   height="750"
   frameborder="0"
-  title="Interactive map of South Africa's energy infrastructure">
+  title="Interactive map of South Africa's energy infrastructure — coal plants, renewable projects, and coal mines">
 </iframe>
 
-## Sources and limitations
+---
 
-- Electricity generation series: Our World in Data energy dataset (South Africa).
-- Renewable, coal plant, and coal mine project-level records: Global Energy Monitor tracker datasets.
-- Provincial boundaries: GeoBoundaries ADM1.
-- Additional official pages reviewed for scope and context: CSIR, Stats SA, IPP Office, DEE.
+## Sources and methodology
 
-Limitations:
-- Official South African project-level REIPPP datasets were not available as a clean machine-readable pull in this pass.
-- Coal employment is represented only via reported mine-level workforce estimates; provincial shares use reported values and exclude missing observations.
-- GEM tracker data is licensed under Creative Commons Attribution 4.0 International.
-- This is exploratory and descriptive; it does not estimate causal impacts or future job displacement.
+**Electricity generation** — Our World in Data energy dataset (South Africa), sourced from BP Statistical Review and IEA. Annual generation in TWh, 2010–2025.
+
+**Renewable and coal infrastructure** — Global Energy Monitor tracker datasets (CC BY 4.0):  Global Solar Power Tracker (Feb 2026), Global Wind Power Tracker (Feb 2026), Global Coal Plant Tracker (Jul 2026), Global Coal Mine Tracker (Aug 2026). Project- and unit-level records for South Africa.
+
+**Provincial boundaries** — GeoBoundaries ADM1 for South Africa. Province assignments derived by point-in-polygon spatial join; source-reported provinces used as fallback where coordinates are unavailable or fall outside polygon boundaries.
+
+**Historical installed capacity** was reconstructed from GEM unit-level records using commissioning and retirement years. Only units with known start years and operating or retired status are included. 2026 is excluded as an incomplete observation. Coal generating capacity grew over the study period as Medupi and Kusile units were commissioned; it has not declined.
+
+**Coal mine workforce estimates** are reported mine-level figures from GEM Coal Mine Tracker records. Coverage is 89 of 140 non-closed South African mines (63.6%); 51 mines have no reported workforce estimate. Provincial shares reflect the covered subset only. These are not official provincial employment statistics.
+
+**All nine provinces** are included in the provincial comparison, with explicit zero values for provinces with no coal or renewable infrastructure in the respective datasets. Zero values and missing values are distinguished where data quality permits.
+
+::: {.callout-note}
+This analysis is exploratory and descriptive. It does not estimate causal employment displacement, quantify transition costs, or model future scenarios. The geographic patterns described are observations from the available project-level data, not projections or policy assessments.
+:::
+

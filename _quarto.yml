@@ -9,8 +9,8 @@ project:
 
 website:
   title: "Power Shift"
-  # description: ""
-  # site-url: "https://johbry17.github.io/PROJECT_NAME/"
+  description: "The Geography of South Africa's Energy Transition"
+  site-url: "https://johbry17.github.io/Power-Shift/"
   # favicon: reports/images/favicon.ico
   # open-graph: true
   # twitter-card: true
@@ -30,8 +30,8 @@ format:
   html:
     toc: true
     theme:
-      light: cosmo
-      dark: darkly
+      light: [cosmo, reports/themes/observatory-light.scss]
+      dark: [darkly, reports/themes/observatory-dark.scss]
     respect-user-color-scheme: true
     code-fold: true
     smooth-scroll: true

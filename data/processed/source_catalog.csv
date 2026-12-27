@@ -1,8 +1,7 @@
-dataset,canonical_reference,source_filename,licence,retrieved_utc
-OWID Energy Data,https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv,owid-energy-data.csv,CC BY 4.0; consult OWID source definitions,2026-12-01
-geoBoundaries ZAF ADM1,https://www.geoboundaries.org/api/current/gbOpen/ZAF/ADM1/,zaf_provinces.geojson,Open Data Commons Attribution / geoBoundaries terms; source lineage documented,2026-12-01
-CSIR Eskom Power Stations,https://pta-gis-2-web1.csir.co.za/server2/rest/services/Hosted/Eskom_Power_Stations/FeatureServer/0,csir_eskom_power_stations.geojson,Source terms to verify before external reuse,2026-12-01
-Global Solar Power Tracker,https://globalenergymonitor.org/projects/global-solar-power-tracker,Global-Solar-Power-Tracker-February-2026.xlsx,Creative Commons Attribution 4.0 International,2026-12-01
-Global Wind Power Tracker,https://globalenergymonitor.org/projects/global-wind-power-tracker,Global-Wind-Power-Tracker-February-2026.xlsx,Creative Commons Attribution 4.0 International,2026-12-01
-Global Coal Plant Tracker,https://globalenergymonitor.org/projects/global-coal-plant-tracker,Global-Coal-Plant-Tracker-July-2026.xlsx,Creative Commons Attribution 4.0 International,2026-12-01
-Global Coal Mine Tracker,https://globalenergymonitor.org/projects/global-coal-mine-tracker,"Global Coal Mine Tracker, August 2026.xlsx",Creative Commons Attribution 4.0 International,2026-12-01
+dataset,canonical_reference,source_filename,licence,retrieved_utc,pipeline_run_utc
+OWID Energy Data,https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv,owid-energy-data.csv,CC BY 4.0; consult OWID source definitions,2026-11-29,2026-12-27
+geoBoundaries ZAF ADM1,https://www.geoboundaries.org/api/current/gbOpen/ZAF/ADM1/,zaf_provinces.geojson,Open Data Commons Attribution / geoBoundaries terms,2026-11-29,2026-12-27
+Global Solar Power Tracker,https://globalenergymonitor.org/projects/global-solar-power-tracker,Global-Solar-Power-Tracker-February-2026.xlsx,Creative Commons Attribution 4.0 International,2026-11-29,2026-12-27
+Global Wind Power Tracker,https://globalenergymonitor.org/projects/global-wind-power-tracker,Global-Wind-Power-Tracker-February-2026.xlsx,Creative Commons Attribution 4.0 International,2026-11-29,2026-12-27
+Global Coal Plant Tracker,https://globalenergymonitor.org/projects/global-coal-plant-tracker,Global-Coal-Plant-Tracker-July-2026.xlsx,Creative Commons Attribution 4.0 International,2026-11-29,2026-12-27
+Global Coal Mine Tracker,https://globalenergymonitor.org/projects/global-coal-mine-tracker,"Global Coal Mine Tracker, August 2026.xlsx",Creative Commons Attribution 4.0 International,2026-11-29,2026-12-27
