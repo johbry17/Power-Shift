@@ -6,7 +6,7 @@ Unless otherwise noted, original written content, documentation, research narrat
 
 You are free to share and adapt this material, including for commercial purposes, provided appropriate credit is given, a link to the license is included, and changes are indicated.
 
-**Attribution:** Bryan C. Johns,  *[PROJECT NAME]*, [https://johbry17.github.io/Power-Shift/](https://johbry17.github.io/Power-Shift/).
+**Attribution:** Bryan C. Johns,  *Power Shift*, [https://johbry17.github.io/Power-Shift/](https://johbry17.github.io/Power-Shift/).
 
 **Exclusions:** This license does not apply to third-party data, datasets, source materials, images, or other content incorporated into this project. Such materials remain subject to their respective licenses and terms of use.
 
