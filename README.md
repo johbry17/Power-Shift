@@ -1,11 +1,12 @@
 # Power Shift
-## The Geography of South Africa's Energy Transition
 
-🔗 [Read the published report](https://johbry17.github.io/Power-Shift/)
+*The Geography of South Africa's Energy Transition*
 
 South Africa's electricity system is changing. Coal generation is declining, while utility-scale solar and wind are expanding. But the emerging renewable economy is not taking shape where the country's established coal economy is concentrated.
 
 This project examines the changing electricity mix and maps the geography of renewable energy development against South Africa's coal-fired power infrastructure and coal-dependent provincial economies.
+
+🔗 [Read the published report](https://johbry17.github.io/Power-Shift/)
 
 ---
 
