@@ -168,7 +168,7 @@ South Africa's energy transition isn't happening on a blank map. New renewable p
 <iframe
   src="./maps/power_shift_geography_map.html"
   width="100%"
-  height="750"
+  height="550"
   frameborder="0"
   title="Interactive map of South Africa's energy infrastructure — coal plants, renewable projects, and coal mines">
 </iframe>
