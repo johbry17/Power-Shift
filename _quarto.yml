@@ -9,21 +9,49 @@ project:
 
 website:
   title: "Power Shift"
-  description: "The Geography of South Africa's Energy Transition"
+  description: "A geographic analysis of South Africa's energy transition, mapping renewable energy growth against coal infrastructure and mining employment across provinces."
   site-url: "https://johbry17.github.io/Power-Shift/"
-  # favicon: reports/images/favicon.ico
-  # open-graph: true
-  # twitter-card: true
+  favicon: reports/images/favicon.ico
+  open-graph:
+    image: "/reports/images/power-shift-open-graph.png"
+    image-alt: "South African savannah landscape with mountains in the background, a coal plant and solar panels in the foreground, illustrating the energy transition."
+  twitter-card:
+    image: "/reports/images/power-shift-open-graph.png"
+    image-alt: "South African savannah landscape with mountains in the background, a coal plant and solar panels in the foreground, illustrating the energy transition."
+    card-style: summary_large_image
   back-to-top-navigation: true
+  navbar:
+    left:
+      - text: "Sections"
+        menu:
+          - text: "National Electricity Mix"
+            href: "reports/#the-national-electricity-mix"
+          - text: "Installed Capacity"
+            href: "reports/#installed-capacity-whats-actually-been-built"
+          - text: "Renewable Geography"
+            href: "reports/#the-geography-of-renewable-energy"
+          - text: "Coal Infrastructure"
+            href: "reports/#coal-infrastructure-and-the-workforce-it-sustains"
+          - text: "Provincial Comparison"
+            href: "reports/#the-provincial-comparison"
+          - text: "Mpumalanga"
+            href: "reports/#mpumalanga-the-contrast-in-a-single-province"
+          - text: "Interactive Map"
+            href: "reports/#infrastructure-in-detail"
+          - text: "Sources & Methodology"
+            href: "reports/#sources-and-methodology"
+    right:
+      - icon: github
+        href: https://github.com/johbry17/Power-Shift
   page-footer:
-    # left: "Data sources: "
+    left: "Data sources: Our World in Data, Global Energy Monitor"
     center: "© <span id='copyright-year'>2026</span> Bryan C. Johns"
     right:
-      - text: Portfolio
+      - text: "{{< fa laptop-code >}} Portfolio"
         href: https://informedwanderer.com
-      - text: LinkedIn
+      - text: "{{< fa brands linkedin >}} LinkedIn"
         href: https://www.linkedin.com/in/b-johns/
-      - text: GitHub
+      - text: "{{< fa brands github >}} GitHub"
         href: https://github.com/johbry17
 
 format:

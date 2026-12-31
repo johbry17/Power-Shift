@@ -1,7 +1,16 @@
 ---
 title: "Power Shift"
 subtitle: "The Geography of South Africa's Energy Transition"
-format: html
+author: "Bryan Johns"
+date: "December 2026"
+date-format: "MMMM YYYY"
+format:
+  html:
+    include-before-body:
+      text: |
+        <div style="text-align: center; margin-bottom: 1.5rem; border-radius: 8px; overflow: hidden;">
+          <img src="images/power_shift_hero.png" alt="South African savannah landscape with mountains in the background, a coal plant and solar panels in the foreground, overlaid with 'Power Shift: The Geography of South Africa's Energy Transition' text." style="max-width: 100%; height: auto;">
+        </div>
 execute:
   echo: false
 ---

@@ -6,6 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="author" content="Bryan Johns">
 
 <title>Power Shift</title>
 <style>
@@ -30,11 +31,13 @@ ul.task-list li input[type="checkbox"] {
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
+<link href="../reports/images/favicon.ico" rel="icon">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
@@ -49,12 +52,14 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/bootstrap/bootstrap-2c625a85a926913bf9892647b13b1c9a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="../site_libs/bootstrap/bootstrap-dark-37b5d044543f9f9abe8a9e39edc3c8e4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../site_libs/bootstrap/bootstrap-2c625a85a926913bf9892647b13b1c9a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/quarto-contrib/fontawesome6-6.7.2/all.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/fontawesome6-6.7.2/latex-fontsize.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
-  "location": "sidebar",
+  "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
-  "panel-placement": "start",
-  "type": "textbox",
+  "panel-placement": "end",
+  "type": "overlay",
   "limit": 50,
   "keyboard-shortcut": [
     "f",
@@ -79,9 +84,23 @@ ul.task-list li input[type="checkbox"] {
 <style>html{ scroll-behavior: smooth; }</style>
 
 
+<meta property="og:title" content="Power Shift">
+<meta property="og:description" content="The Geography of South Africa’s Energy Transition">
+<meta property="og:image" content="https://johbry17.github.io/Power-Shift//reports/images/power-shift-open-graph.png">
+<meta property="og:site_name" content="Power Shift">
+<meta property="og:image:alt" content="South African savannah landscape with mountains in the background, a coal plant and solar panels in the foreground, illustrating the energy transition.">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
+<meta name="twitter:title" content="Power Shift">
+<meta name="twitter:description" content="The Geography of South Africa’s Energy Transition">
+<meta name="twitter:image" content="https://johbry17.github.io/Power-Shift//reports/images/power-shift-open-graph.png">
+<meta name="twitter:image:alt" content="South African savannah landscape with mountains in the background, a coal plant and solar panels in the foreground, illustrating the energy transition.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image-height" content="630">
+<meta name="twitter:image-width" content="1200">
 </head>
 
-<body class="quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -255,8 +274,76 @@ ul.task-list li input[type="checkbox"] {
   </script>
 
 <div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Power Shift</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sections" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Sections</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-sections">    
+        <li>
+    <a class="dropdown-item" href="../reports/#the-national-electricity-mix">
+ <span class="dropdown-text">National Electricity Mix</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reports/#installed-capacity-whats-actually-been-built">
+ <span class="dropdown-text">Installed Capacity</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reports/#the-geography-of-renewable-energy">
+ <span class="dropdown-text">Renewable Geography</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reports/#coal-infrastructure-and-the-workforce-it-sustains">
+ <span class="dropdown-text">Coal Infrastructure</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reports/#the-provincial-comparison">
+ <span class="dropdown-text">Provincial Comparison</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reports/#mpumalanga-the-contrast-in-a-single-province">
+ <span class="dropdown-text">Mpumalanga</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reports/#infrastructure-in-detail">
+ <span class="dropdown-text">Interactive Map</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reports/#sources-and-methodology">
+ <span class="dropdown-text">Sources &amp; Methodology</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/johbry17/Power-Shift"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
@@ -278,6 +365,9 @@ ul.task-list li input[type="checkbox"] {
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
+<div style="text-align: center; margin-bottom: 1.5rem; border-radius: 8px; overflow: hidden;">
+  <img src="images/power_shift_hero.png" alt="South African savannah landscape with mountains in the background, a coal plant and solar panels in the foreground, overlaid with 'Power Shift: The Geography of South Africa's Energy Transition' text." style="max-width: 100%; height: auto;">
+</div>
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -289,7 +379,19 @@ ul.task-list li input[type="checkbox"] {
 
 <div class="quarto-title-meta">
 
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Bryan Johns </p>
+          </div>
+  </div>
     
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 2026</p>
+    </div>
+  </div>
   
     
   </div>
@@ -923,8 +1025,8 @@ Note
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-      &nbsp;
-    </div>   
+<p>Data sources: Our World in Data, Global Energy Monitor</p>
+</div>   
     <div class="nav-footer-center">
 <p>© <span id="copyright-year">2026</span> Bryan C. Johns</p>
 </div>
@@ -932,17 +1034,17 @@ Note
       <ul class="footer-items list-unstyled">
     <li class="nav-item">
     <a class="nav-link" href="https://informedwanderer.com">
-<p>Portfolio</p>
+<p><i class="fa-solid fa-laptop-code" aria-label="laptop-code"></i> Portfolio</p>
 </a>
   </li>  
     <li class="nav-item">
     <a class="nav-link" href="https://www.linkedin.com/in/b-johns/">
-<p>LinkedIn</p>
+<p><i class="fa-brands fa-linkedin" aria-label="linkedin"></i> LinkedIn</p>
 </a>
   </li>  
     <li class="nav-item">
     <a class="nav-link" href="https://github.com/johbry17">
-<p>GitHub</p>
+<p><i class="fa-brands fa-github" aria-label="github"></i> GitHub</p>
 </a>
   </li>  
 </ul>
